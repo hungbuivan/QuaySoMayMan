@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang=vi><head>
+<meta charset=UTF-8>
+<title>CHƯƠNG TRÌNH QUAY SỐ TRÚNG THƯỞNG</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f4f6f8}
+#num{font-size:110px;color:red}
+button{padding:10px 20px;margin:5px}
+#log{width:80%;margin:auto;background:#fff;padding:10px;text-align:left}
+@media print{button,#num{display:none}}
+</style></head>
+<body>
+<h1>CHƯƠNG TRÌNH QUAY SỐ TRÚNG THƯỞNG</h1>
+<h2>Giáo xứ Dũ Yên – 19h – Mùng 3 Tết</h2>
+<div id=num>----</div>
+<button onclick=q()>QUAY</button>
+<button onclick=print()>IN</button>
+<button onclick=reset()>RESET</button>
+<div id=log><ul id=ds></ul></div>
+
+<script>
+let g=[{ten:"Khuyến khích – Quà lưu niệm",sl:100},{ten:"Giải Ba – Chảo",sl:6},{ten:"Giải Nhì – Quạt",sl:4},{ten:"Giải Nhất – Máy nước nóng",sl:2},{ten:"Giải Đặc Biệt – Tủ lạnh",sl:1}],min=1,max=3200;
+let pool=JSON.parse(localStorage.p||null)||Array.from({length:max-min+1},(_,i)=>i+min);
+let k=JSON.parse(localStorage.k||"[]");
+let i=+localStorage.i||0,d=+localStorage.d||0;
+
+function q(){
+ if(i>=g.length)return;
+ 
+ let s=pool.splice(Math.random()*pool.length|0,1)[0];
+ k.push({g:g[i].ten,s});
+ d++; if(d>=g[i].sl){i++;d=0;}
+ save(); draw(); num.innerText=s.toString().padStart(4,"0");
+}
+function draw(){
+ ds.innerHTML="";
+ let m={};
+ k.forEach(x=>(m[x.g]=m[x.g]||[]).push(x.s));
+ for(let g in m)
+  ds.innerHTML+=`<li><b>${g}</b>: ${m[g].join(" - ")}</li>`;
+}
+function save(){
+ localStorage.p=JSON.stringify(pool);
+ localStorage.k=JSON.stringify(k);
+ localStorage.i=i; localStorage.d=d;
+}
+function reset(){if(confirm("Xóa?")){localStorage.clear();location.reload();}}
+draw();
+</script></body></html>
+Beta
+0 / 0
+used queries
+1
